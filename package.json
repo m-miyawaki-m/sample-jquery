@@ -1,0 +1,14 @@
+{
+  "name": "sample-jquery",
+  "version": "1.0.0",
+  "description": "Playwright 練習用の業務画面サンプル（jQuery + iframe、ヘッダー認証付き）",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  },
+  "license": "MIT"
+}

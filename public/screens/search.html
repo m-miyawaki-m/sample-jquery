@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>受注検索</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+</head>
+<body class="screen" id="screen-search" data-screen="search">
+  <h2 id="screen-title" class="screen-title">受注検索</h2>
+
+  <form id="search-form" name="searchForm" class="form" aria-labelledby="screen-title" novalidate>
+    <div class="form-row">
+      <label for="keyword">キーワード</label>
+      <input type="text" id="keyword" name="keyword" placeholder="受注番号・顧客名の一部" maxlength="50">
+    </div>
+    <div class="form-row">
+      <label for="category">区分</label>
+      <select id="category" name="category"></select>
+    </div>
+    <div class="form-row">
+      <label for="status">ステータス</label>
+      <select id="status" name="status"></select>
+    </div>
+
+    <div class="button-row">
+      <button type="submit" id="search-button" name="search" class="btn btn-primary">検索</button>
+      <button type="button" id="clear-button" name="clear" class="btn">クリア</button>
+    </div>
+  </form>
+
+  <script>
+    $(function () {
+      App.fillSelect($('#category'), App.categories, 'すべて');
+      App.fillSelect($('#status'), App.statuses, 'すべて');
+
+      // 一覧・詳細から戻ってきたときは条件を復元
+      var q = App.query();
+      $('#keyword').val(q.keyword || '');
+      $('#category').val(q.category || '');
+      $('#status').val(q.status || '');
+
+      $('#search-form').on('submit', function (e) {
+        e.preventDefault();
+        location.href = '/screens/list.html' + App.toQuery({
+          keyword: $.trim($('#keyword').val()),
+          category: $('#category').val(),
+          status: $('#status').val()
+        });
+      });
+
+      $('#clear-button').on('click', function () {
+        $('#keyword').val('');
+        $('#category, #status').val('');
+        $('#keyword').trigger('focus');
+      });
+    });
+  </script>
+</body>
+</html>
