@@ -2,47 +2,25 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>受注管理システム（Playwright 練習用）</title>
+  <title>ポータル｜受注管理システム</title>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/vendor/jquery.min.js"></script>
+  <script src="/js/shell.js"></script>
 </head>
-<body class="shell">
+<body class="shell" data-page="index">
   <header id="app-header" class="app-header">
-    <h1 id="app-title" class="app-title">受注管理システム</h1>
-    <div id="login-user" class="login-user" aria-label="ログインユーザー">
-      ログインユーザー：<span id="login-user-name" data-testid="login-user-name">-</span>
+    <h1 id="app-title" class="app-title"><a id="portal-link" href="/" target="_top">受注管理システム</a></h1>
+    <div id="page-name" class="page-name">ポータル</div>
+    <div id="login-user" class="login-user">
+      ログインユーザー：<span id="login-user-name">-</span>
     </div>
   </header>
 
   <div class="layout">
-    <nav id="side-menu" class="side-menu" aria-label="メインメニュー">
-      <ul>
-        <li><a id="menu-search" href="/screens/search.html" target="main-frame" data-screen="search">受注検索</a></li>
-        <li><a id="menu-list" href="/screens/list.html" target="main-frame" data-screen="list">受注一覧（全件）</a></li>
-      </ul>
-    </nav>
-
-    <main class="content">
-      <iframe id="main-frame" name="main-frame" title="業務画面" src="/screens/search.html"></iframe>
-    </main>
+    <iframe id="menu-frame" name="menu-frame" class="menu-frame" title="メニュー" src="/menu/portal-menu.html"></iframe>
+    <iframe id="content-frame" name="content-frame" class="content-frame" title="業務画面" src="/screens/home.html"></iframe>
   </div>
 
   <footer id="app-footer" class="app-footer">Playwright 練習用サンプル</footer>
-
-  <script>
-    $(function () {
-      // ヘッダー（ModHeader / extraHTTPHeaders）で送った値を表示
-      $.getJSON('/api/me').done(function (me) {
-        $('#login-user-name').text(me.user || '-');
-      });
-
-      // メニューの選択状態を iframe の表示画面に合わせる
-      $('#main-frame').on('load', function () {
-        var file = (this.contentWindow.location.pathname || '').split('/').pop().replace('.html', '');
-        $('#side-menu a').removeClass('active').attr('aria-current', null);
-        $('#side-menu a[data-screen="' + file + '"]').addClass('active').attr('aria-current', 'page');
-      });
-    });
-  </script>
 </body>
 </html>

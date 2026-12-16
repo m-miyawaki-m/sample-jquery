@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>メニュー</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/jquery.min.js"></script>
+</head>
+<body class="menu" id="portal-menu">
+  <nav aria-label="業務メニュー">
+    <h2 class="menu-heading">業務メニュー</h2>
+
+    <!-- 業務（大分類）を押すと、その下に画面の選択肢が開く -->
+    <div class="menu-group">
+      <button type="button" id="menu-order" name="menuOrder" class="menu-toggle"
+              aria-expanded="false" aria-controls="menu-order-items">受注管理</button>
+      <ul id="menu-order-items" class="menu-items" aria-label="受注管理の画面" hidden>
+        <li><a id="menu-order-search" href="/order.html?screen=search" target="_top">受注検索</a></li>
+        <li><a id="menu-order-list" href="/order.html?screen=list" target="_top">受注一覧（全件）</a></li>
+      </ul>
+    </div>
+
+    <div class="menu-group">
+      <button type="button" id="menu-system" name="menuSystem" class="menu-toggle"
+              aria-expanded="false" aria-controls="menu-system-items">システム</button>
+      <ul id="menu-system-items" class="menu-items" aria-label="システムの画面" hidden>
+        <li><a id="menu-system-header" href="/system.html?screen=header-info" target="_top">ヘッダー確認</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <script>
+    $(function () {
+      $('.menu-toggle').on('click', function () {
+        var $btn = $(this);
+        var open = $btn.attr('aria-expanded') !== 'true';
+        // 他の業務は閉じて、押した業務の選択肢だけを表示
+        $('.menu-toggle').not($btn).attr('aria-expanded', 'false');
+        $('.menu-items').not('#' + $btn.attr('aria-controls')).prop('hidden', true);
+        $btn.attr('aria-expanded', String(open));
+        $('#' + $btn.attr('aria-controls')).prop('hidden', !open);
+      });
+    });
+  </script>
+</body>
+</html>
