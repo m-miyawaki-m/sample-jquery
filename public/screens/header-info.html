@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ヘッダー確認</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/jquery.min.js"></script>
+</head>
+<body class="screen" id="screen-header-info" data-screen="header-info">
+  <h2 id="screen-title" class="screen-title">ヘッダー確認</h2>
+  <p>サーバーが受け取った認証ヘッダーです。</p>
+  <dl class="detail-list">
+    <dt>ヘッダー名</dt><dd id="header-name">-</dd>
+    <dt>値</dt><dd id="header-value">-</dd>
+  </dl>
+  <script>
+    $(function () {
+      $.getJSON('/api/me').done(function (me) {
+        $('#header-name').text(me.header);
+        $('#header-value').text(me.user);
+      });
+    });
+  </script>
+</body>
+</html>

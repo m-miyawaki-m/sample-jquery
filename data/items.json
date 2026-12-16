@@ -1,0 +1,18 @@
+[
+  { "id": 1,  "code": "ORD-2026-001", "customer": "株式会社アオバ商事",     "category": "hardware", "status": "received",    "amount": 128000, "orderDate": "2026-10-01", "owner": "佐藤", "memo": "" },
+  { "id": 2,  "code": "ORD-2026-002", "customer": "北斗システム株式会社",   "category": "software", "status": "in_progress", "amount": 540000, "orderDate": "2026-10-03", "owner": "鈴木", "memo": "ライセンス10本" },
+  { "id": 3,  "code": "ORD-2026-003", "customer": "有限会社みなと物流",     "category": "service",  "status": "done",        "amount": 76000,  "orderDate": "2026-10-05", "owner": "高橋", "memo": "" },
+  { "id": 4,  "code": "ORD-2026-004", "customer": "株式会社アオバ商事",     "category": "service",  "status": "in_progress", "amount": 210000, "orderDate": "2026-10-08", "owner": "田中", "memo": "保守契約更新" },
+  { "id": 5,  "code": "ORD-2026-005", "customer": "さくら電機株式会社",     "category": "hardware", "status": "received",    "amount": 980000, "orderDate": "2026-10-11", "owner": "佐藤", "memo": "" },
+  { "id": 6,  "code": "ORD-2026-006", "customer": "東西フーズ株式会社",     "category": "software", "status": "done",        "amount": 330000, "orderDate": "2026-10-14", "owner": "鈴木", "memo": "" },
+  { "id": 7,  "code": "ORD-2026-007", "customer": "北斗システム株式会社",   "category": "hardware", "status": "cancelled",   "amount": 45000,  "orderDate": "2026-10-17", "owner": "高橋", "memo": "顧客都合でキャンセル" },
+  { "id": 8,  "code": "ORD-2026-008", "customer": "株式会社ひかり建設",     "category": "service",  "status": "received",    "amount": 150000, "orderDate": "2026-10-20", "owner": "田中", "memo": "" },
+  { "id": 9,  "code": "ORD-2026-009", "customer": "さくら電機株式会社",     "category": "software", "status": "in_progress", "amount": 620000, "orderDate": "2026-10-23", "owner": "佐藤", "memo": "" },
+  { "id": 10, "code": "ORD-2026-010", "customer": "有限会社みなと物流",     "category": "hardware", "status": "done",        "amount": 88000,  "orderDate": "2026-10-26", "owner": "鈴木", "memo": "" },
+  { "id": 11, "code": "ORD-2026-011", "customer": "東西フーズ株式会社",     "category": "service",  "status": "received",    "amount": 99000,  "orderDate": "2026-11-02", "owner": "高橋", "memo": "" },
+  { "id": 12, "code": "ORD-2026-012", "customer": "株式会社ひかり建設",     "category": "hardware", "status": "in_progress", "amount": 1250000,"orderDate": "2026-11-06", "owner": "田中", "memo": "サーバー3台" },
+  { "id": 13, "code": "ORD-2026-013", "customer": "みらい教育サービス株式会社", "category": "software", "status": "received", "amount": 270000, "orderDate": "2026-11-10", "owner": "佐藤", "memo": "" },
+  { "id": 14, "code": "ORD-2026-014", "customer": "株式会社アオバ商事",     "category": "software", "status": "done",        "amount": 180000, "orderDate": "2026-11-15", "owner": "鈴木", "memo": "" },
+  { "id": 15, "code": "ORD-2026-015", "customer": "みらい教育サービス株式会社", "category": "service", "status": "cancelled", "amount": 60000, "orderDate": "2026-11-20", "owner": "高橋", "memo": "" },
+  { "id": 16, "code": "ORD-2026-016", "customer": "さくら電機株式会社",     "category": "service",  "status": "in_progress", "amount": 320000, "orderDate": "2026-11-28", "owner": "田中", "memo": "" }
+]

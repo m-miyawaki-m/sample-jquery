@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ポータル｜受注管理システム</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/jquery.min.js"></script>
+  <script src="/js/shell.js"></script>
+</head>
+<body class="shell" data-page="index">
+  <header id="app-header" class="app-header">
+    <h1 id="app-title" class="app-title"><a id="portal-link" href="/" target="_top">受注管理システム</a></h1>
+    <div id="page-name" class="page-name">ポータル</div>
+    <div id="login-user" class="login-user">
+      ログインユーザー：<span id="login-user-name">-</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <iframe id="menu-frame" name="menu-frame" class="menu-frame" title="メニュー" src="/menu/portal-menu.html"></iframe>
+    <iframe id="content-frame" name="content-frame" class="content-frame" title="業務画面" src="/screens/home.html"></iframe>
+  </div>
+
+  <footer id="app-footer" class="app-footer">Playwright 練習用サンプル</footer>
+</body>
+</html>

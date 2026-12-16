@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>受注一覧</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/jquery.min.js"></script>
+  <script src="/js/common.js"></script>
+</head>
+<body class="screen" id="screen-list" data-screen="list">
+  <h2 id="screen-title" class="screen-title">受注一覧</h2>
+
+  <section id="condition-summary" class="summary" aria-label="検索条件">
+    検索条件：<span id="condition-text">-</span>
+  </section>
+
+  <p id="result-count" class="result-count" role="status" aria-live="polite">読み込み中...</p>
+
+  <table id="result-table" class="table" aria-label="検索結果">
+    <thead>
+      <tr>
+        <th scope="col">受注番号</th>
+        <th scope="col">顧客名</th>
+        <th scope="col">区分</th>
+        <th scope="col">ステータス</th>
+        <th scope="col" class="num">金額</th>
+        <th scope="col">受注日</th>
+        <th scope="col">操作</th>
+      </tr>
+    </thead>
+    <tbody id="result-body"></tbody>
+  </table>
+  <p id="no-result" class="no-result" hidden>該当するデータがありません。</p>
+
+  <div class="button-row">
+    <button type="button" id="back-to-search-button" name="backToSearch" class="btn">検索条件に戻る</button>
+  </div>
+
+  <script>
+    $(function () {
+      var q = App.query();
+      var cond = { keyword: q.keyword, category: q.category, status: q.status };
+
+      var parts = [];
+      if (q.keyword) parts.push('キーワード「' + q.keyword + '」');
+      if (q.category) parts.push('区分：' + (App.categories[q.category] || q.category));
+      if (q.status) parts.push('ステータス：' + (App.statuses[q.status] || q.status));
+      $('#condition-text').text(parts.length ? parts.join(' / ') : '指定なし（全件）');
+
+      $.getJSON('/api/items' + App.toQuery(cond)).done(function (items) {
+        $('#result-count').text(items.length + ' 件');
+        $('#no-result').prop('hidden', items.length > 0);
+        $('#result-table').prop('hidden', items.length === 0);
+
+        var $body = $('#result-body').empty();
+        $.each(items, function (_, it) {
+          var $tr = $('<tr>').attr({ id: 'row-' + it.id, 'data-id': it.id });
+          $tr.append($('<td>').addClass('code').text(it.code));
+          $tr.append($('<td>').addClass('customer').text(it.customer));
+          $tr.append($('<td>').addClass('category').text(App.categories[it.category]));
+          $tr.append($('<td>').addClass('status').append(
+            $('<span>').addClass('badge badge-' + it.status).text(App.statuses[it.status])));
+          $tr.append($('<td>').addClass('amount num').text(App.formatAmount(it.amount)));
+          $tr.append($('<td>').addClass('order-date').text(it.orderDate));
+          $tr.append($('<td>').append(
+            $('<button type="button">').addClass('btn btn-small detail-button')
+              .attr({ id: 'detail-button-' + it.id, name: 'detail', 'data-id': it.id,
+                      'aria-label': it.code + ' の詳細' })
+              .text('詳細')));
+          $body.append($tr);
+        });
+      }).fail(function (xhr) {
+        $('#result-count').text('データの取得に失敗しました（' + xhr.status + '）');
+      });
+
+      $('#result-body').on('click', '.detail-button', function () {
+        location.href = '/screens/detail.html' + App.toQuery($.extend({ id: $(this).data('id') }, cond));
+      });
+
+      $('#back-to-search-button').on('click', function () {
+        location.href = '/screens/search.html' + App.toQuery(cond);
+      });
+    });
+  </script>
+</body>
+</html>
